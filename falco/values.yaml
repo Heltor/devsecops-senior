@@ -1,0 +1,32 @@
+driver:
+  kind: modern_ebpf
+
+tty: true
+
+collectors:
+  docker:
+    enabled: false
+  containerd:
+    enabled: true
+    socket: /var/snap/microk8s/common/run/containerd.sock
+  crio:
+    enabled: false
+  kubernetes:
+    enabled: false
+
+k8sMetacollector:
+  enabled: false
+
+# Detection as Code: собственное правило безопасности
+customRules:
+  custom-rules.yaml: |-
+    - rule: Suspicious Network Tool in Container
+      desc: Detect curl, wget, or netcat launched inside a container (potential C2 or reverse shell)
+      condition: >
+        spawned_process and
+        container and
+        proc.name in (curl, wget, nc, ncat, netcat)
+      output: >
+        CRITICAL: Network tool %proc.name launched in container (user=%user.name container=%container.name cmdline=%proc.cmdline)
+      priority: CRITICAL
+      tags: [network, mitre_execution]
