@@ -18,10 +18,13 @@ spec:
         runAsUser: 1001
       containers:
       - name: app
-        image: registry.container-registry.svc.cluster.local:5000/secure-app:v1
+        image: localhost:32000/secure-app:v1
         command: ["gunicorn", "--bind", "0.0.0.0:5000", "--worker-tmp-dir", "/tmp", "app:app"]
         ports:
         - containerPort: 5000
+        envFrom:
+        - secretRef:
+            name: secure-app-secrets
         volumeMounts:
         - name: tmp-volume
           mountPath: /tmp
