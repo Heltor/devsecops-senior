@@ -16,8 +16,8 @@
 4. **IaC Audit & Kubernetes Admission Control**
    - **Checkov** — статический аудит Kubernetes-манифестов по CIS Benchmark.
    - **Kyverno (CEL Policies)** — блокировка неподписанных образов (`ImageValidatingPolicy`) и запрет запуска контейнеров от `root` (`ValidatingPolicy`).
-5. **Secrets Management & Zero-Trust Networking**
-   - **HashiCorp Vault + External Secrets Operator (ESO)** — динамическая инъекция секретов в под без хранения в Git.
+5. **Zero-Trust Secrets Management & Networking**
+   - **HashiCorp Vault + External Secrets Operator (ESO)** — динамическая инъекция секретов в под через **Kubernetes Auth Method (JWT ServiceAccount)** без статических токенов в кластере и Git (принцип Least Privilege).
    - **Kubernetes NetworkPolicy** — изоляция входящего и исходящего сетевого трафика (Default Deny Egress).
 6. **Runtime Security & Compliance**
    - **Falco (modern eBPF)** — мониторинг системных вызовов ядра Linux в реальном времени с кастомными правилами обнаружения аномалий (Detection as Code).
