@@ -19,6 +19,6 @@
 5. **Zero-Trust Secrets Management & Networking**
    - **HashiCorp Vault + External Secrets Operator (ESO)** — динамическая инъекция секретов в под через **Kubernetes Auth Method (JWT ServiceAccount)** без статических токенов в кластере и Git (принцип Least Privilege).
    - **Kubernetes NetworkPolicy** — изоляция входящего и исходящего сетевого трафика (Default Deny Egress).
-6. **Runtime Security & Compliance**
-   - **Falco (modern eBPF)** — мониторинг системных вызовов ядра Linux в реальном времени с кастомными правилами обнаружения аномалий (Detection as Code).
+6. **Runtime Security, Alerting & Compliance**
+   - **Falco (modern eBPF) + Falcosidekick UI** — мониторинг системных вызовов ядра Linux в реальном времени, кастомные правила обнаружения (Detection as Code) и визуализация инцидентов безопасности на веб-дашборде.
    - **Kube-bench** — аудит конфигурации узла по стандарту CIS Kubernetes Benchmark.

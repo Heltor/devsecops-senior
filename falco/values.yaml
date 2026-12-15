@@ -17,6 +17,14 @@ collectors:
 k8sMetacollector:
   enabled: false
 
+# Включаем маршрутизатор алертов Falcosidekick и веб-дашборд (UI)
+falcosidekick:
+  enabled: true
+  webui:
+    enabled: true
+    redis:
+      enabled: true
+
 # Detection as Code: собственное правило безопасности
 customRules:
   custom-rules.yaml: |-
